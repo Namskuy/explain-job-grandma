@@ -1,14 +1,16 @@
-// Explain Your Job to Grandma in One Line
-// Teaching a computer right from wrong, toddler at the socket.
+// Explain Your Job to Grandma in One Line — tier-check v2.
+// Grandma was the original influencer: sixty years of praise at
+// church, paid only in biscuits. Brands now pay for the same thing.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "Grandma, I teach a computer right from wrong all day, like raising a toddler who's read every book and still licks the socket.";
+  "Grandma, brands pay me to praise their soap online; you did it free at church for sixty years and only got biscuits.";
 
 const chars = [...ENTRY].length;
-if (chars < 1 || chars > 200 || !ENTRY.trim()) {
-  throw new Error(`entry is ${chars} chars, outside the 1-200 gate`);
+const words = ENTRY.trim().split(/\s+/).length;
+if (chars < 1 || chars > 200 || words > 25 || !ENTRY.trim()) {
+  throw new Error(`entry is ${chars} chars/${words} words, outside the gate`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
